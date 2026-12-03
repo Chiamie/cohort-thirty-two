@@ -1,21 +1,15 @@
 public class Switch {
-    private String currentState = "Off";
+    private SwitchState currentState = new OffState();
+
+
+
     public String getCurrentState() {
-        return currentState;
+
+        return currentState.getName();
     }
 
     public String toggle() {
-        if (currentState.equals("AutoOff")) {
-            currentState = "On";
-            return currentState;
-        } else if (currentState.equals("On")) {
-            currentState = "AutoOn";
-            return currentState;
-        } else if (currentState.equals("AutoOn")) {
-            currentState = "Off";
-            return currentState;
-        }
-        currentState = "AutoOff";
-        return currentState;
+        currentState = currentState.nextState();
+        return currentState.getName();
     }
 }
